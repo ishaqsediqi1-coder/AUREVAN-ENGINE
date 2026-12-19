@@ -1,18 +1,16 @@
+#include "engine.h"
 #include <iostream>
-#include <string>
 
 int main() {
-    const std::string engineName = "AUREVAN ENGINE";
-    const std::string version = "0.1.0";
+    AUREVAN::Engine engine;
 
-    std::cout << "============================\n";
-    std::cout << "      " << engineName << "\n";
-    std::cout << "      Version " << version << "\n";
-    std::cout << "============================\n";
+    engine.initialize();
 
-    std::cout << "2D System: Preparing...\n";
-    std::cout << "3D System: Preparing...\n";
-    std::cout << "Engine Core: Started!\n";
+    engine.setScene("AUREVAN Main World");
+
+    engine.run();
+
+    engine.shutdown();
 
     return 0;
 }
