@@ -1,0 +1,31 @@
+name: Build AUREVAN ENGINE
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download source
+        uses: actions/checkout@v4
+
+      - name: Install compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake
+
+      - name: Configure engine
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Compile engine
+        run: cmake --build build --parallel 2
+
+      - name: Upload engine
+        uses: actions/upload-artifact@v4
+        with:
+          name: AUREVAN-ENGINE-Linux
+          path: build/AUREVAN_ENGINE
